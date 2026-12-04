@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgyQuickSketch</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8.5' fill='%231C1D23' stroke='%232E303B' stroke-width='1.2'/%3E%3Cg transform='translate(4 4)' fill='none' stroke='%23C8CAD2' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.75' y='4.25' width='16' height='13.75' rx='2.3'/%3E%3Ccircle cx='7.5' cy='8.55' r='1.4'/%3E%3Cpath d='M4.4 15.2 C5.6 13.0, 7.6 13.0, 9.2 14.55 C10.8 15.8, 11.9 10.9, 13.2 11.1 C14.6 11.3, 15.8 12.4, 16.9 13.15'/%3E%3Cpolygon points='12.2,20.1 13.4,16.45 18.95,10.9 21.25,13.2 15.7,18.75' fill='%231C1D23' stroke='%231C1D23' stroke-width='3.6'/%3E%3Cpolygon points='12.2,20.1 13.4,16.45 18.95,10.9 21.25,13.2 15.7,18.75' fill='none'/%3E%3Cline x1='13.4' y1='16.45' x2='15.7' y2='18.75'/%3E%3C/g%3E%3C/svg%3E" />
+    <style>
+      /*__APP_CSS__*/
+    </style>
+  </head>
+  <body>
+    <div id="root" class="app-shell">
+      <!-- Top Toolbar -->
+      <header class="toolbar" role="toolbar" aria-label="Sketch tools">
+        <div class="tool-group">
+          <button id="btn-paste" class="btn btn-subtle" title="Paste image from clipboard (Ctrl+V)">
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2"/><rect x="7" y="2" width="6" height="3" rx="1"/></svg>
+            <span>Paste</span>
+          </button>
+          <button id="btn-chat-images" class="btn btn-subtle" title="Pick a recent image you sent in Antigravity chat">
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8l-4 3v-3H5a2 2 0 0 1-2-2V5z"/></svg>
+            <span>Chat</span>
+          </button>
+          <button id="btn-open" class="btn btn-subtle" title="Open image file">
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h4a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/></svg>
+            <span>Open</span>
+          </button>
+          <button id="btn-blank" class="btn btn-subtle" title="Start with a blank canvas">
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M10 7v6M7 10h6"/></svg>
+            <span>Blank</span>
+          </button>
+          <input id="file-input" type="file" accept="image/*" multiple hidden />
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="tool-group" id="tool-buttons">
+          <button class="icon-btn" data-tool="select" title="Select / Move (A)">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3l10 7-4.6 1.2L8.5 16 5 3z"/></svg>
+          </button>
+          <button class="icon-btn active" data-tool="pen" title="Freehand Pen (P)">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3.5l3 3L7 16H4v-3l9.5-9.5z"/></svg>
+          </button>
+          <button class="icon-btn" data-tool="highlighter" title="Highlighter (H)">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16h12"/><path d="M11.5 3.5l5 5-6.5 6.5H5v-5l6.5-6.5z"/></svg>
+          </button>
+          <button class="icon-btn" data-tool="rect" title="Rectangle (R) — Hold Shift for square">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="4.5" width="13" height="11" rx="1.5"/></svg>
+          </button>
+          <button class="icon-btn" data-tool="ellipse" title="Circle / Ellipse (O) — Hold Shift for circle">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="10" cy="10" rx="6.5" ry="5.5"/></svg>
+          </button>
+          <button class="icon-btn" data-tool="arrow" title="Arrow (W)">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16L15.5 4.5"/><path d="M8.5 4.5h7v7"/></svg>
+          </button>
+          <button class="icon-btn" data-tool="line" title="Line (L) — Hold Shift for 45° snap">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 16L16 4"/></svg>
+          </button>
+          <button class="icon-btn" data-tool="callout" title="Numbered Callout Pin (N)">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6.8"/><text x="10" y="13.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" stroke="none">1</text></svg>
+          </button>
+          <button class="icon-btn" data-tool="text" title="Text Label (T)">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4.5 5h11M10 5v10.5M7.5 15.5h5"/></svg>
+          </button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="tool-group">
+          <button id="btn-undo" class="icon-btn" title="Undo (Ctrl+Z)" disabled>
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 8.5H12a4 4 0 1 1 0 8H9"/><path d="M7.5 5.5l-3 3 3 3"/></svg>
+          </button>
+          <button id="btn-redo" class="icon-btn" title="Redo (Ctrl+Y)" disabled>
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 8.5H8a4 4 0 1 0 0 8h3"/><path d="M12.5 5.5l3 3-3 3"/></svg>
+          </button>
+          <button id="btn-clear-marks" class="icon-btn" title="Clear annotations only" disabled>
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h12M8 6V4h4v2M6 6l1 10h6l1-10"/></svg>
+          </button>
+          <button id="btn-reset" class="icon-btn" title="Close image / Reset canvas" disabled>
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>
+          </button>
+        </div>
+
+        <div class="spacer"></div>
+
+        <div class="tool-group">
+          <button id="btn-prefer-popup" class="toggle-chip" title="Preference: open AgyQuickSketch in a floating popup window">
+            Popup
+          </button>
+          <button id="btn-popout" class="icon-btn" title="Pop out into floating popup window">
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4h5v5"/><path d="M9 11l7-7"/><path d="M15 11v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Style & Zoom Sub-bar -->
+      <div class="subbar">
+        <div class="color-row" id="color-swatches" aria-label="Color palette"></div>
+        <label class="color-picker-wrap" title="Custom color">
+          <input id="custom-color" type="color" value="#ff3b30" />
+          <span class="color-picker-ring" id="custom-color-preview"></span>
+        </label>
+
+        <div class="divider"></div>
+
+        <div class="size-group" title="Stroke size">
+          <button class="size-chip" data-size="2">S</button>
+          <button class="size-chip active" data-size="4">M</button>
+          <button class="size-chip" data-size="8">L</button>
+          <button class="size-chip" data-size="14">XL</button>
+          <input id="size-slider" type="range" min="1" max="24" value="4" aria-label="Stroke width" />
+        </div>
+
+        <button id="btn-fill" class="toggle-chip" title="Toggle translucent shape fill">Fill</button>
+
+        <div class="spacer"></div>
+
+        <div class="zoom-group">
+          <button id="btn-zoom-out" class="icon-btn small" title="Zoom out (-)">−</button>
+          <button id="btn-zoom-fit" class="zoom-label" title="Fit to view (0)">Fit</button>
+          <button id="btn-zoom-in" class="icon-btn small" title="Zoom in (+)">+</button>
+        </div>
+      </div>
+
+      <!-- Canvas Stage -->
+      <main id="stage" class="stage">
+        <canvas id="canvas"></canvas>
+
+        <!-- Chat Images Popover -->
+        <div id="chat-popover" class="popover hidden">
+          <div class="popover-head">
+            <span>Recent Chat Images</span>
+            <div class="popover-head-actions">
+              <button id="btn-chat-add-all" class="btn-mini hidden" title="Load recent chat images into the reel">+ Load All</button>
+              <button id="btn-close-popover" class="pill-x" title="Close">×</button>
+            </div>
+          </div>
+          <div id="chat-popover-list" class="popover-list"></div>
+        </div>
+
+        <!-- Inline text entry overlay -->
+        <div id="text-overlay" class="text-overlay hidden">
+          <input id="text-input" type="text" placeholder="Type label, Enter to place..." />
+        </div>
+
+        <!-- Drop overlay -->
+        <div id="drop-overlay" class="drop-overlay hidden">
+          <div class="drop-badge">Drop image to open in AgyQuickSketch</div>
+        </div>
+
+        <!-- Empty state -->
+        <div id="empty-state" class="empty-state">
+          <div class="empty-card">
+            <div class="empty-icon">
+              <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+                <rect x="6" y="6" width="52" height="52" rx="14" fill="var(--surface-2)" stroke="var(--border)" stroke-width="2"/>
+                <rect x="15" y="16" width="22" height="17" rx="3" stroke="#38BDF8" stroke-width="3" stroke-dasharray="5 3"/>
+                <circle cx="43" cy="24" r="7" stroke="#FACC15" stroke-width="3"/>
+                <path d="M16 44 Q 26 36, 36 43 T 48 38" stroke="#FF5E5B" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h1>AgyQuickSketch</h1>
+            <p class="empty-sub">
+              Press <kbd>Ctrl+V</kbd>, drop an image, or grab one from chat. Save anytime with <kbd>Ctrl+S</kbd>.
+            </p>
+            <div class="empty-actions">
+              <button id="empty-paste" class="btn btn-primary">Paste Clipboard</button>
+              <button id="empty-chat" class="btn btn-secondary">Chat Images</button>
+              <button id="empty-open" class="btn btn-subtle">File</button>
+              <button id="empty-blank" class="btn btn-subtle">Blank</button>
+            </div>
+            <div id="recent-wrap" class="recent-wrap hidden">
+              <div class="recent-title">Recent sketches</div>
+              <div id="recent-list" class="recent-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toast notification -->
+        <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+        <!-- Unsaved sketches confirmation modal -->
+        <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+          <div class="modal-card">
+            <h2 id="confirm-modal-title" class="modal-title">Unsaved sketches in this window</h2>
+            <p id="confirm-modal-msg" class="modal-msg"></p>
+            <label id="confirm-never-wrap" class="modal-check hidden">
+              <input id="chk-confirm-never" type="checkbox" />
+              <span>Never show again</span>
+            </label>
+            <div class="modal-actions">
+              <button id="btn-confirm-keep" class="btn btn-primary">Keep Editing</button>
+              <button id="btn-confirm-replace" class="btn btn-danger">Discard &amp; Open New</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Multi-Image Filmstrip Reel -->
+      <section id="reel-bar" class="reel-bar hidden" aria-label="Image reel">
+        <div id="reel-list" class="reel-strip"></div>
+        <div class="reel-actions">
+          <button id="btn-reel-paste" class="btn-mini" title="Add clipboard image as a new slide (Ctrl+V)">+ Paste</button>
+          <button id="btn-reel-batch" class="btn-mini hidden" title="Load all recently copied/pasted screenshots">+ Batch</button>
+          <button id="btn-reel-file" class="btn-mini" title="Add image file(s) to reel">+ Files</button>
+          <button id="btn-reel-chat" class="btn-mini" title="Add image(s) from Antigravity chat">+ Chat</button>
+        </div>
+      </section>
+
+      <!-- Bottom Export / Chat Bar -->
+      <footer id="action-bar" class="action-bar">
+        <input
+          id="note-input"
+          class="note-input"
+          type="text"
+          placeholder="Optional note for agent (e.g. 'Fix #1 and widen #2')..."
+        />
+        <div class="action-buttons">
+          <span id="attached-pill" class="attached-pill hidden">
+            <span>Attached</span>
+            <button id="btn-clear-attach" class="pill-x" title="Remove attachment">×</button>
+          </span>
+          <!-- Popup-mode primary buttons -->
+          <button id="btn-popup-done" class="btn btn-primary hidden" title="Save all images in reel with edits & insert into chat (Ctrl+S)" disabled>
+            Save &amp; Insert (Ctrl+S)
+          </button>
+          <button id="btn-popup-discard" class="btn btn-secondary hidden" title="Exit without saving edits and insert the starting unedited images">
+            Exit &amp; Insert Originals
+          </button>
+          <button id="btn-popup-cancel" class="btn btn-subtle hidden" title="Close without pasting anything (Esc)">
+            Close
+          </button>
+          <!-- Side-pane MCP buttons -->
+          <button id="btn-attach" class="btn btn-primary" title="Save & attach annotated PNG to next chat message (Ctrl+S)" disabled>
+            Attach (Ctrl+S)
+          </button>
+          <button id="btn-send" class="btn btn-secondary" title="Send annotated PNG to chat right now" disabled>
+            Send
+          </button>
+          <button id="btn-copy" class="btn btn-subtle" title="Copy annotated PNG to OS clipboard (Ctrl+C)" disabled>
+            Copy PNG
+          </button>
+          <button id="btn-download" class="icon-btn" title="Download PNG file" disabled>
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0l-3.5-3.5M10 13l3.5-3.5M4 16.5h12"/></svg>
+          </button>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      /*__APP_JS__*/
+    </script>
+  </body>
+</html>

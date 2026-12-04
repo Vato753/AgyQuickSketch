@@ -1,0 +1,12 @@
+{
+  "name": "agy-fast-sketch",
+  "displayName": "AgyQuickSketch",
+  "version": "0.3.0",
+  "description": "Fast image sketch and annotation plugin for Antigravity: floating Material icon button, single-instance popup with multi-image reel, Ctrl+Shift+V clipboard interception, and Ctrl+S save & paste straight into chat.",
+  "logo": "assets/icon.svg",
+  "suggestedPrompts": [
+    "Open AgyQuickSketch so I can annotate a screenshot",
+    "Open an image from my workspace in AgyQuickSketch",
+    "Review my attached AgyQuickSketch annotations"
+  ]
+}
